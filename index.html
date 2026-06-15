@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercícios JavaScript</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      margin: 20px;
+      background: #fff;
+      color: #000;
+    }
+
+    h1{
+      margin-bottom: 20px;
+    }
+
+    .box{
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    button{
+      margin-top: 10px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+
+    .resultado{
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lista de Exercícios JavaScript</h1>
+
+  <!-- QUESTÃO 1 -->
+  <div class="box">
+    <h2>Questão 1</h2>
+
+    <input type="number" id="idadeCinema" placeholder="Digite a idade">
+
+    <button onclick="cinema()">
+      Calcular
+    </button>
+
+    <div class="resultado" id="res1"></div>
+  </div>
+
+  <!-- QUESTÃO 2 -->
+  <div class="box">
+    <h2>Questão 2</h2>
+
+    <input type="number" id="temp" placeholder="Digite a temperatura">
+
+    <button onclick="temperatura()">
+      Verificar
+    </button>
+
+    <div class="resultado" id="res2"></div>
+  </div>
+
+  <!-- QUESTÃO 3 -->
+  <div class="box">
+    <h2>Questão 3</h2>
+
+    <input type="number" id="media" placeholder="Média">
+    <input type="number" id="freq" placeholder="Frequência">
+
+    <button onclick="escola()">
+      Resultado
+    </button>
+
+    <div class="resultado" id="res3"></div>
+  </div>
+
+  <!-- QUESTÃO 4 -->
+  <div class="box">
+    <h2>Questão 4</h2>
+
+    <input type="number" id="salario" placeholder="Salário">
+    <input type="number" id="parcela" placeholder="Parcela">
+    <input type="number" id="tempo" placeholder="Tempo empresa">
+
+    <button onclick="credito()">
+      Analisar
+    </button>
+
+    <div class="resultado" id="res4"></div>
+  </div>
+
+  <!-- QUESTÃO 5 -->
+  <div class="box">
+    <h2>Questão 5</h2>
+
+    <button onclick="acesso()">
+      Verificar acesso
+    </button>
+
+    <div class="resultado" id="res5"></div>
+  </div>
+
+  <script>
+
+    // QUESTÃO 1
+    function cinema(){
+
+      let idade =
+      Number(document.getElementById("idadeCinema").value);
+
+      if(idade < 12){
+        document.getElementById("res1").innerHTML =
+        "Ingresso: R$15";
+      }
+
+      else if(idade <= 24){
+        document.getElementById("res1").innerHTML =
+        "Ingresso: R$20";
+      }
+
+      else if(idade >= 60){
+        document.getElementById("res1").innerHTML =
+        "Ingresso: R$17,50";
+      }
+
+      else{
+        document.getElementById("res1").innerHTML =
+        "Ingresso: R$35";
+      }
+
+    }
+
+    // QUESTÃO 2
+    function temperatura(){
+
+      let t =
+      Number(document.getElementById("temp").value);
+
+      if(t < 0){
+        document.getElementById("res2").innerHTML =
+        "Congelante";
+      }
+
+      else if(t <= 15){
+        document.getElementById("res2").innerHTML =
+        "Resfriado";
+      }
+
+      else if(t <= 30){
+        document.getElementById("res2").innerHTML =
+        "Ideal";
+      }
+
+      else{
+        document.getElementById("res2").innerHTML =
+        "Superaquecimento";
+      }
+
+      if(t === 100){
+        document.getElementById("res2").innerHTML +=
+        " - Perigo: Vapor";
+      }
+
+    }
+
+    // QUESTÃO 3
+    function escola(){
+
+      let media =
+      Number(document.getElementById("media").value);
+
+      let freq =
+      Number(document.getElementById("freq").value);
+
+      if(media >= 7 && freq >= 75){
+        document.getElementById("res3").innerHTML =
+        "Aprovado";
+      }
+
+      else if(media >= 5 && freq >= 75){
+        document.getElementById("res3").innerHTML =
+        "Recuperação";
+      }
+
+      else{
+        document.getElementById("res3").innerHTML =
+        "Reprovado";
+      }
+
+    }
+
+    // QUESTÃO 4
+    function credito(){
+
+      let salario =
+      Number(document.getElementById("salario").value);
+
+      let parcela =
+      Number(document.getElementById("parcela").value);
+
+      let tempo =
+      Number(document.getElementById("tempo").value);
+
+      if(tempo < 6){
+        document.getElementById("res4").innerHTML =
+        "Negado";
+      }
+
+      else if(parcela > salario * 0.3){
+        document.getElementById("res4").innerHTML =
+        "Parcela alta";
+      }
+
+      else{
+        document.getElementById("res4").innerHTML =
+        "Aprovado";
+      }
+
+    }
+
+    // QUESTÃO 5
+    function acesso(){
+
+      let usuarioLogado = true;
+      let assinatura = false;
+
+      if(usuarioLogado && assinatura){
+        document.getElementById("res5").innerHTML =
+        "Acesso liberado";
+      }
+
+      else if(usuarioLogado && !assinatura){
+        document.getElementById("res5").innerHTML =
+        "Assinatura necessária";
+      }
+
+      else{
+        document.getElementById("res5").innerHTML =
+        "Login necessário";
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
